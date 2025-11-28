@@ -141,7 +141,7 @@ For "History Page".
 
 Currently disabled.
 
-📁 PROJECT FOLDER STRUCTURE
+📁 Project Folder Structure
 kg_rag_ultra/
 │
 ├── data/
@@ -151,10 +151,10 @@ kg_rag_ultra/
 │   └── lancedb/
 │
 ├── models/
-│   ├── llm/                 # tutor.gguf here
+│   ├── llm/                # tutor.gguf here
 │   └── embeddings/
-│       ├── model/           # all-MiniLM-L12-v2
-│       └── siglip/          # google/siglip-base-patch16-384
+│       ├── model/          # all-MiniLM-L12-v2
+│       └── siglip/         # google/siglip-base-patch16-384
 │
 ├── src/
 │   ├── 01_ingest.py
@@ -178,47 +178,95 @@ kg_rag_ultra/
 │
 └── run.py
 
-🧩 MODULE-WISE BREAKDOWN
-File	Purpose
-01_ingest.py	Extracts text, images, tables → cache
-02_embeddings.py	Creates vector embeddings for chunks & images
-03_build_index.py	Builds LanceDB index
-04_retriever.py	Hybrid RAG retriever
-05_kg_navigator.py	Knowledge Graph generation & traversal
-06_answer_builder.py	LLM answer generation
-07_question_generator.py	MCQ & question generator
-08_exam_predictor.py	Exam paper generator
-09_notes_summarizer.py	KMeans-based notes summary
-10_memory.py	History storage
-utils.py	Helper functions
-config.py	All global paths, model settings
-advanced_ui.py	Entire app UI
-pdf_images_page.py	Image gallery
-kg_viewer_page.py	Knowledge graph UI
-⚙️ Installation
-pip install -r requirements.txt
+🚀 Features
+✅ 1. PDF → Chunk → Embedding Pipeline
 
-📥 MODEL DOWNLOAD
-1) LLM (GGUF)
+Extracts clean text
 
-Recommended:
+Splits intelligently using semantic chunking
 
-huggingface-cli download QuantFactory/Phi-3-mini-4k-instruct-GGUF \
-  Phi-3-mini-4k-instruct.Q6_K.gguf \
-  --local-dir models/llm \
-  --local-dir-use-symlinks False
+Generates:
 
-mv models/llm/Phi-3-mini-4k-instruct.Q6_K.gguf models/llm/tutor.gguf
+Text embeddings (all-MiniLM-L12-v2)
 
-2) TEXT Embeddings
-huggingface-cli download sentence-transformers/all-MiniLM-L12-v2 \
-  --local-dir models/embeddings/model \
-  --local-dir-use-symlinks False
+Image embeddings (Google SigLIP)
 
-3) IMAGE Embeddings (SigLIP)
-huggingface-cli download google/siglip-base-patch16-384 \
-  --local-dir models/embeddings/siglip \
-  --local-dir-use-symlinks False
+✅ 2. Knowledge-Graph Powered Retrieval
+
+Builds KG relations automatically:
+
+Entities
+
+Semantic relations
+
+Cross-chunk linking
+
+Graph-aware retrieval
+
+✅ 3. LLM-Based Answer Builder
+
+Uses local GGUF model (tutor.gguf) for:
+
+Answer generation
+
+Context understanding
+
+Multi-turn reasoning
+
+✅ 4. Question Generator (Tutor Mode)
+
+Automatically generates:
+
+MCQs
+
+Short/Long Questions
+
+Concept checks
+
+Bloom-taxonomy based questions
+
+✅ 5. Exam Predictor
+
+Predicts:
+
+Important chapters
+
+Likely exam questions
+
+Weak/strong areas
+
+✅ 6. Notes Summarizer
+
+Creates:
+
+Chapter-wise notes
+
+Mindmaps
+
+Key concept sheets
+
+✅ 7. Memory System
+
+Stores user history:
+
+Previous questions
+
+Learning progress
+
+Conversation memory
+
+✅ 8. GUI (PyQt5 Custom UI)
+
+Full GUI with:
+
+PDF + Image viewer
+
+KG explorer
+
+Tutor panel
+
+Chat with LLM
+
 
 ▶️ Running the Application
 1. Ingest PDF
